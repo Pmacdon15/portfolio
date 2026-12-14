@@ -64,14 +64,6 @@ export const projects = [
 		url: 'https://dayssincelastvscodefork.patmac.ca/',
 	},
 	{
-		id: 9,
-		title: 'Your Next Site',
-		text: 'Need a website? We can help visit yournextsite.ca and send us a message.',
-		imagePath: '/yournextsite.png',
-		githubUrl: 'https://github.com/Your-Next-Site/yournextsite.ca',
-		url: 'https://yournextsite.ca',
-	},
-	{
 		id: 10,
 		title: 'PolyMuse Wordpress WooCommerce Plugin',
 		text: 'A custom plugin for Polymuse, enabling 3D model display and AR views on mobile devices.',
@@ -123,7 +115,6 @@ export const projects = [
 		text: 'A real-time chat application built with TypeScript, Next.js, and Ably.',
 		imagePath: '/PatChat2.png',
 		githubUrl: 'https://github.com/Pmacdon15/patchat2.0',
-		url: 'https://www.patchat.ca',
 	},
 	{
 		id: 17,
