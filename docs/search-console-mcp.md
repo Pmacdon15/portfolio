@@ -22,7 +22,9 @@ see in Search Console, with no third-party service in between.
    the extra scope `https://www.googleapis.com/auth/webmasters.readonly`.
 3. Clerk issues Claude an OAuth token for this site and keeps your Google token,
    refreshing it as needed. This app stores no tokens.
-4. Each tool call verifies the Clerk token, checks that your verified email is in
+4. Each request verifies the Clerk token and that its audience is this MCP
+   server (`https://www.patmac.ca/api/mcp`, registered as an MCP server in Clerk).
+   Each tool call then checks that your verified email is in
    `SEARCH_CONSOLE_ALLOWED_EMAILS`, asks Clerk for a current Google token
    (`getUserOauthAccessToken`) and calls the Search Console API with it.
 
@@ -49,8 +51,9 @@ see in Search Console, with no third-party service in between.
 2. Sign-in: turn on **Google**, with **custom credentials** (the client ID and
    secret from Google Cloud), and add the scope
    `https://www.googleapis.com/auth/webmasters.readonly` under its scopes.
-3. Turn on **dynamic client registration** for OAuth applications, so Claude can
-   register itself.
+3. Register `https://www.patmac.ca/api/mcp` as an MCP server on the instance
+   (Clerk then turns on CIMD client registration and the audience claim), so
+   Claude can register itself and its tokens name this server.
 4. Optional: restrict sign-ups to your own email.
 
 ### Vercel environment variables (Production and Preview)
@@ -65,6 +68,7 @@ before and the MCP answers that sign-in isn't configured.
 | `CLERK_SECRET_KEY` | Clerk secret key |
 | `SEARCH_CONSOLE_ALLOWED_EMAILS` | Your Google email; comma separated for more than one. Unset means nobody gets data |
 | `MCP_ALLOWED_OAUTH_CLIENT_IDS` | Optional: only these Clerk OAuth client IDs may connect |
+| `MCP_TOKEN_AUDIENCE` | Optional: `enforce`, `log` or `off`. Default `enforce` in production (the token's audience must be `https://www.patmac.ca/api/mcp`) and `log` elsewhere |
 | `NEXT_PUBLIC_SITE_URL` | Optional: the origin clients connect to, if it isn't the request's own host |
 
 ### Claude

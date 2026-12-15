@@ -20,14 +20,19 @@ export const MCP_PATH = '/api/mcp'
 export const PROTECTED_RESOURCE_METADATA_PATH =
 	'/.well-known/oauth-protected-resource'
 
+/** The production origin, which Clerk has registered as the MCP server's audience. */
+export const PRODUCTION_ORIGIN = 'https://www.patmac.ca'
+
 /**
- * The origin clients connect to: NEXT_PUBLIC_SITE_URL when it's set,
- * otherwise the host the request came in on, so the metadata always matches
- * the URL the client was given (patmac.ca or www.patmac.ca).
+ * The origin clients connect to: NEXT_PUBLIC_SITE_URL when it's set, then
+ * www.patmac.ca in production (so the resource matches the audience Clerk
+ * puts in its tokens, whichever host the request used), and otherwise the
+ * host the request came in on, so previews and local runs match their own URL.
  */
 export function publicOrigin(req: Request) {
 	const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim()
 	if (siteUrl) return new URL(siteUrl).origin
+	if (process.env.VERCEL_ENV === 'production') return PRODUCTION_ORIGIN
 	return new URL(req.url).origin
 }
 
