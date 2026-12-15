@@ -68,7 +68,7 @@ before and the MCP answers that sign-in isn't configured.
 | `CLERK_SECRET_KEY` | Clerk secret key |
 | `SEARCH_CONSOLE_ALLOWED_EMAILS` | Your Google email; comma separated for more than one. Unset means nobody gets data |
 | `MCP_ALLOWED_OAUTH_CLIENT_IDS` | Optional: only these Clerk OAuth client IDs may connect |
-| `MCP_TOKEN_AUDIENCE` | Optional: `enforce`, `log` or `off`. Default `enforce` in production (the token's audience must be `https://www.patmac.ca/api/mcp`) and `log` elsewhere |
+| `MCP_TOKEN_AUDIENCE` | Optional: `enforce`, `log` or `off`. Default `log`: Clerk's access tokens have no `aud` claim yet, so `enforce` (the token's audience must be `https://www.patmac.ca/api/mcp`) refuses every sign-in. Set `enforce` only once Clerk's tokens carry that audience |
 | `NEXT_PUBLIC_SITE_URL` | Optional: the origin clients connect to, if it isn't the request's own host |
 
 ### Claude

@@ -32,18 +32,18 @@ export type AudienceMode = 'off' | 'log' | 'enforce'
 /**
  * How strictly a token's audience (`aud`) must name this MCP server, from
  * MCP_TOKEN_AUDIENCE: "enforce" rejects a token whose audience is missing or
- * different, "log" only warns, "off" skips the check. Clerk puts the
- * registered MCP server URL (https://www.patmac.ca/api/mcp) in its tokens'
- * audience, so production enforces by default; previews and local runs, which
- * have other URLs, only log.
+ * different, "log" only warns, "off" skips the check. The default is "log"
+ * everywhere: Clerk's OAuth access tokens carry no `aud` claim today, so
+ * enforcing it refused every token and made MCP clients ask you to sign in
+ * again on each connect. Set "enforce" only once Clerk's tokens name
+ * https://www.patmac.ca/api/mcp as their audience.
  */
 export function audienceMode(
 	raw = process.env.MCP_TOKEN_AUDIENCE,
-	production = process.env.VERCEL_ENV === 'production',
 ): AudienceMode {
 	const mode = raw?.trim().toLowerCase()
 	if (mode === 'enforce' || mode === 'log' || mode === 'off') return mode
-	return production ? 'enforce' : 'log'
+	return 'log'
 }
 
 /** Whether the token was issued for this server, per {@link audienceMode}. */
