@@ -26,6 +26,10 @@
 			"a11y": {
 				"useSemanticElements": "off"
 			},
+			"correctness": {
+				"useExhaustiveDependencies": "error",
+				"useHookAtTopLevel": "error"
+			},
 			"suspicious": {
 				"noArrayIndexKey": "off",
 				"noUnknownAtRules": "off"

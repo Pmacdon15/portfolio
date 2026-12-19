@@ -1,0 +1,37 @@
+# Biome lint + format check.
+# Runs `biome ci` on every pull request and push to main and fails on ANY
+# finding, warnings included (--error-on-warnings). Read-only: it never
+# commits fixes. Run `bunx biome check --write .` locally to fix most issues.
+name: Biome
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: biome-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  biome:
+    name: Biome
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Run Biome
+        run: bunx biome ci --reporter=github --error-on-warnings .
