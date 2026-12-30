@@ -20,7 +20,7 @@ import { ControlledTextArea } from './controlled-text-area'
 import { ControlledTextInput } from './controlled-text-input'
 
 export function ReachOutForm() {
-	const { mutate } = useSendMessage({
+	const { isPending, mutate } = useSendMessage({
 		onSuccess: () => {
 			toast.success('Email Sent', {
 				description: 'Your message has been sent to me thank you!',
@@ -95,10 +95,11 @@ export function ReachOutForm() {
 					</Button> */}
 					<Button
 						className="gradient-accent border-0 text-primary-foreground shadow-md shadow-primary/20"
+						disabled={isPending}
 						form="form-reach-out"
 						type="submit"
 					>
-						Submit
+						{isPending ? 'Sending...' : 'Submit'}
 					</Button>
 				</Field>
 			</CardFooter>
