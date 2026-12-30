@@ -62,6 +62,12 @@ export default function NavBar() {
 	)
 }
 
+// "About Me" lives at the site root; every other section uses its own path.
+function sectionHref(sectionName: string): Route {
+	if (sectionName === 'About Me') return '/'
+	return `/${sectionName.toLowerCase()}` as Route
+}
+
 function Section({
 	sectionName,
 	isOpen,
@@ -84,9 +90,7 @@ function Section({
 					? 'gradient-accent text-primary-foreground shadow-lg shadow-primary/20'
 					: 'text-muted-foreground hover:bg-muted hover:text-foreground',
 			)}
-			href={
-				`/${sectionName.toLocaleLowerCase().split(' ')[0] === 'about' ? '/' : sectionName.toLocaleLowerCase()}` as Route
-			}
+			href={sectionHref(sectionName)}
 			onClick={() => {
 				if (isOpen) toggleMenu()
 				setCurrentSection(sectionName)
